@@ -19,7 +19,9 @@ jobs:
           fail_level: "warning"
 
   editorconfig-checker:
-    runs-on: ubuntu-latest
+    # 軽量の job（checkout と小さい静的バイナリの取得だけ）のため、org のセルフホストの軽量ランナー（public 用）で動かす
+    # （GitHub ホステッドの同時実行の枠を空けるため。条件は Fandhe-AI/actions の docs/runner-policy.md §3）
+    runs-on: gha-light-public
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
